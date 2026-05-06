@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pattuma 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd6e0, #e0f7ff);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+    font-size: 18px;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Lock screen */
+#lockScreen {
+    margin-top: 180px;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+#yes { background: #c8f7ff; }
+#no {
+    background: #ffc8c8;
+    position: absolute;
+}
+
+/* Message */
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    background: #fff;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: left;
+    line-height: 1.7;
+}
+
+/* Glowing heart */
+.glow-heart {
+    font-size: 60px;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+    from { transform: scale(1); text-shadow: 0 0 10px pink; }
+    to { transform: scale(1.2); text-shadow: 0 0 25px pink; }
+}
+
+/* Reveal button */
+#revealBtn {
+    display: none;
+    margin-top: 20px;
+    background: #ffe0f0;
+}
+
+/* Final line */
+#finalLine {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 22px;
+    opacity: 0;
+}
+
+/* Heartbeat */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+}
+.heartbeat {
+    animation: heartbeat 1s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 LOCK SCREEN -->
+<div id="lockScreen">
+    <h2>🤍 This is a secret gift 🤍</h2>
+    <p>Enter the special word to unlock 🧸</p>
+
+    <input type="password" id="passInput" placeholder="Hint: what I call you">
+    <br><br>
+    <button onclick="checkPassword()">Unlock 🤍</button>
+
+    <p id="error"></p>
+    <p id="hint" style="display:none;">Hint: It starts with P 😏</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+
+<div id="step1" style="margin-top:180px;">
+    <h2>🎁 Hey Pattuma… I have something for you 🤍</h2>
+    <button onclick="nextStep()">Open it</button>
+</div>
+
+<div id="step2" style="display:none; margin-top:180px;">
+    <h2>🧸 Do you like me? 😏</h2>
+    <button id="yes" onclick="showLetter()">Yes 🤍</button>
+    <button id="no" onmouseover="moveNo()">No 🙄</button>
+    <div id="message"></div>
+</div>
+
+<div class="letter" id="letterBox">
+    <div class="glow-heart">🤍</div>
+    <p id="text"></p>
+    <button id="revealBtn" onclick="revealFinal()">One last thing… 🤍</button>
+    <div id="finalLine">…and lovee youuuuu, Ummmmaaahhhhhh 🤍</div>
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD SYSTEM */
+let attempts = 0;
+
+function checkPassword() {
+    let pass = document.getElementById("passInput").value.toLowerCase();
+
+    if(pass === "pattuma") {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Wrong 😭 try again";
+        attempts++;
+
+        if(attempts >= 2) {
+            document.getElementById("hint").style.display = "block";
+        }
+    }
+}
+
+/* Floating hearts */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "🤍";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 300);
+
+/* Steps */
+function nextStep() {
+    step1.style.display = "none";
+    step2.style.display = "block";
+}
+
+/* No button */
+let texts = [
+    "You don't mean that 🥺",
+    "Try again 😭",
+    "Be honest 😏",
+    "I don't believe you 😤",
+    "Say yes 😌"
+];
+let idx = 0;
+
+function moveNo() {
+    let btn = document.getElementById("no");
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+
+    document.getElementById("message").innerText = texts[idx];
+    idx = (idx + 1) % texts.length;
+}
+
+/* Show letter */
+function showLetter() {
+    step2.style.display = "none";
+    letterBox.style.display = "block";
+    typeText();
+}
+
+/* Typing */
+let msg = `Happy Birthday 🤍
+
+Pattuma,
+
+Happiest birthday to the most beautiful gurlll in the world. Ik its not a best bithday gift but i hope you like it,At least a little.
+
+you are my everything, english laye irkathu naala english peter nu sollit vratha..i dont know how to express how i feel..
+
+To be honest,im excited for your birthday more than you are..and i feel like im the one with a gifttt..ummahhhh
+
+You mean more to me than I say.
+
+You make everything feel lighter and calmer.
+
+And I truly care about you 🤍
+
+Happy Birthday 🧸🤍`;
+
+let i = 0;
+
+function typeText() {
+    if (i < msg.length) {
+        text.innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typeText, 25);
+    } else {
+        revealBtn.style.display = "inline-block";
+    }
+}
+
+/* Final reveal */
+function revealFinal() {
+    finalLine.style.opacity = 1;
+    finalLine.classList.add("heartbeat");
+    revealBtn.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
